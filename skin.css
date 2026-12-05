@@ -76,6 +76,11 @@ h1,h2,h3,h4,.proj-name,.cf-title,.piece-name,.cat-name,.strip-title,.sal-org,.ca
 .strip-num{color:var(--faint)}
 .strip-title,.ach-title,.piece-name{font-size:clamp(17px,2vw,24px)}
 
+/* Keep the added CRM and analytics case rows aligned when copy wraps */
+.ach-list .ach>div{min-width:0;flex:1}
+.ach-list .ach-m{display:inline-block;max-width:100%;white-space:normal;line-height:1.4;margin-top:7px;overflow-wrap:anywhere}
+.ach-list .ach-body{overflow-wrap:break-word}
+
 /* on-the-ground salford panel */
 .sal-wrap{border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);margin:26px 0}
 .sal-l{background:var(--gold);color:var(--ink);border-right:var(--T)}
