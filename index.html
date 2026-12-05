@@ -59,9 +59,22 @@ a{color:inherit}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* numbers */
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border:var(--edge);margin:clamp(32px,5vw,56px) 0}
-@media(min-width:1000px){.nums{grid-template-columns:repeat(5,1fr)}}
-.num{padding:20px 18px;border-right:var(--edge);border-bottom:var(--edge)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:var(--edge);margin:clamp(32px,5vw,56px) 0}
+.num{min-width:0;padding:20px 18px;border-right:var(--edge);border-bottom:var(--edge)}
+.num:nth-child(2n){border-right:0}
+.num:nth-last-child(-n+1){border-bottom:0}
+@media(min-width:700px){
+  .nums{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .num:nth-child(2n){border-right:var(--edge)}
+  .num:nth-child(3n){border-right:0}
+  .num:nth-last-child(-n+2){border-bottom:0}
+}
+@media(min-width:1100px){
+  .nums{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .num:nth-child(3n){border-right:var(--edge)}
+  .num:nth-child(5n){border-right:0}
+  .num:nth-last-child(-n+5){border-bottom:0}
+}
 .num b{display:block;font-family:var(--display);font-size:clamp(28px,2.7vw,38px);line-height:1.05;overflow-wrap:anywhere}
 .num span{font-weight:600;font-size:15px;display:block;margin-top:8px}
 .num:nth-child(1){background:var(--yellow)} .num:nth-child(2){background:var(--pink)} .num:nth-child(3){background:var(--paper)} .num:nth-child(4){background:var(--yellow)} .num:nth-child(5){background:var(--pink)}
